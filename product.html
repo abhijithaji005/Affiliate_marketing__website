@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Details | BRAND NAME</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Michroma&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+    <div class="plasma-bg"></div>
+    <nav style="padding: 20px; position: relative; z-index: 100;"><a href="index.html" class="syncopate" style="color: white; text-decoration: none; font-size: 10px;">← BACK</a></nav>
+    <main class="container" style="display: block; max-width: 800px; margin: 0 auto; position: relative; z-index: 100;">
+        <div id="product-detail-view" class="product-card" style="border: 1px solid var(--red); background: rgba(0,0,0,0.9); padding: 40px; cursor: default;">
+            <h2 class="syncopate" style="font-size:12px;">RETRIEVING DATA...</h2>
+        </div>
+    </main>
+
+    <script>
+        const firebaseConfig = {
+          apiKey: "AIzaSyCpVY9WzMrLcCJ4QGphUhTZ2V4I4ihsxRg",
+          authDomain: "affiliate-marketing-cb3e2.firebaseapp.com",
+          projectId: "affiliate-marketing-cb3e2",
+          storageBucket: "affiliate-marketing-cb3e2.firebasestorage.app",
+          messagingSenderId: "663769632021",
+          appId: "1:663769632021:web:d480176f11d81df5cdad1c"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        async function loadProduct() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const productId = urlParams.get('id');
+            if (!productId) { window.location.href = 'index.html'; return; }
+            const doc = await db.collection('products').doc(productId).get();
+            if (!doc.exists) return;
+            const p = doc.data();
+            let buyBtn = p.link && p.link.trim() !== "" ? `<a href="${p.link}" target="_blank" class="action-btn red-glow" style="margin-top:30px; display:block; text-align:center; text-decoration:none;">BUY NOW</a>` : "";
+            document.getElementById('product-detail-view').innerHTML = `
+                <img src="${p.img}" style="width:100%; height:auto; margin-bottom:30px; border-radius:5px;">
+                <h1 class="syncopate" style="margin-bottom:20px; color:var(--red); font-size:20px;">${p.title}</h1>
+                <p style="line-height:1.8; color:#ccc; font-size:14px; margin-bottom:20px;">${p.desc}</p>
+                ${buyBtn}`;
+        }
+        loadProduct();
+    </script>
+</body>
+</html>

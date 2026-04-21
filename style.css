@@ -1,0 +1,47 @@
+:root { --red: #ff003c; --blue: #0076ff; --black: #000; }
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body { background: var(--black); color: white; font-family: 'Michroma'; overflow-x: hidden; }
+
+/* --- CENTERED HEADER & SEARCH --- */
+header { position: relative; z-index: 9999; padding: 60px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+#logo { font-family: 'Syncopate'; font-size: clamp(1.5rem, 8vw, 3rem); background: linear-gradient(to right, var(--red), #fff, var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; user-select: none; }
+.tagline { font-size: 8px; letter-spacing: 3px; color: #555; border-top: 1px solid #222; padding-top: 10px; margin-top: 10px; display: inline-block; width: 250px; }
+
+.search-container { margin-top: 25px; width: 90%; max-width: 400px; }
+#product-search { 
+    width: 100%; padding: 12px; background: rgba(255,255,255,0.03); 
+    border: 1px solid var(--blue); /* Default Blue */
+    color: white; font-family: 'Michroma'; font-size: 10px; letter-spacing: 2px; outline: none; transition: 0.3s; text-align: center;
+}
+#product-search.match-found { border-color: #00ff88; box-shadow: 0 0 10px rgba(0, 255, 136, 0.2); }
+#product-search.no-match { border-color: var(--red); box-shadow: 0 0 10px rgba(255, 0, 60, 0.2); }
+
+/* --- LOADER --- */
+#loader { position: fixed; inset: 0; background: var(--black); display: flex; justify-content: center; align-items: center; z-index: 100000; transition: 1s; }
+.orbit-container { position: relative; width: 100px; height: 100px; display: flex; justify-content: center; align-items: center; }
+.orbit-ring { position: absolute; border-radius: 50%; border: 2px solid transparent; }
+.red-ring { width: 100%; height: 100%; border-top-color: var(--red); animation: spin 0.8s linear infinite; }
+.blue-ring { width: 80%; height: 80%; border-bottom-color: var(--blue); animation: spin 1.2s linear reverse infinite; }
+.white-ring { width: 60%; height: 60%; border-left-color: #fff; animation: spin 2s linear infinite; }
+.loader-text { position: absolute; bottom: -40px; font-size: 8px; letter-spacing: 3px; color: #fff; width: 200px; text-align: center; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* --- VAULT CARDS --- */
+.container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 30px; padding: 30px; position: relative; z-index: 10; }
+.product-card { background: rgba(10,10,10,0.8); border: 1px solid #222; padding: 2px; position: relative; transition: 0.4s; }
+.product-card::before { content: ""; position: absolute; top: 0; left: 0; width: 20px; height: 20px; border-left: 2px solid var(--red); border-top: 2px solid var(--red); transition: 0.3s; }
+.product-card::after { content: ""; position: absolute; bottom: 0; right: 0; width: 20px; height: 20px; border-right: 2px solid var(--blue); border-bottom: 2px solid var(--blue); transition: 0.3s; }
+.product-card:hover::before, .product-card:hover::after { width: 100%; height: 100%; opacity: 0.2; }
+.product-card:active { transform: scale(0.92); }
+.card-inner { background: #000; padding: 20px; height: 100%; }
+.product-card img { width: 100%; height: 250px; object-fit: cover; margin-bottom: 15px; }
+
+/* --- UI --- */
+.plasma-bg { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 10% 10%, rgba(255,0,60,0.1), transparent 50%), radial-gradient(circle at 90% 90%, rgba(0,118,255,0.1), transparent 50%); }
+.modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 110000; padding: 20px; overflow-y: auto; }
+.modal-content { background: #080808; margin: auto; padding: 30px; width: 100%; max-width: 500px; border: 1px solid var(--red); }
+input, textarea { width: 100%; padding: 12px; background: #111; border: 1px solid #222; color: white; margin-bottom: 10px; font-family: 'Michroma'; font-size: 11px; outline: none; }
+.action-btn { width: 100%; padding: 15px; border: none; color: white; font-family: 'Syncopate'; cursor: pointer; font-size: 10px; text-transform: uppercase; text-decoration: none; display: block; text-align: center; }
+.red-glow { background: var(--red); box-shadow: 0 0 15px rgba(255,0,60,0.3); }
+.blue-glow { background: var(--blue); }
+.syncopate { font-family: 'Syncopate'; font-weight: 700; letter-spacing: 1px; }

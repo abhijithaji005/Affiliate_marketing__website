@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>thesellingthing</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Michroma&display=swap" rel="stylesheet">
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+
+    <div id="loader">
+        <div class="orbit-container">
+            <div class="orbit-ring red-ring"></div>
+            <div class="orbit-ring blue-ring"></div>
+            <div class="orbit-ring white-ring"></div>
+            <div class="loader-text syncopate">SYNCING TO CLOUD</div>
+        </div>
+    </div>
+
+    <div class="plasma-bg"></div>
+
+    <header>
+        <h1 id="logo">BRAND NAME</h1>
+        <p class="tagline">The tagline, slogan or anything related to brand</p>
+        
+        <div class="search-container">
+            <input type="text" id="product-search" placeholder="SEARCH VAULT..." onkeyup="filterProducts()">
+        </div>
+    </header>
+
+    <main id="product-grid" class="container"></main>
+
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="syncopate">VAULT ACCESS</h2>
+                <span class="close-btn" onclick="document.getElementById('admin-modal').style.display='none'">&times;</span>
+            </div>
+            <div id="password-section">
+                <input type="password" id="admin-pass" placeholder="ENTER MASTER KEY">
+                <button onclick="verifyPassword()" class="action-btn blue-glow">ACCESS VAULT</button>
+            </div>
+            <div id="admin-controls" style="display:none;">
+                <div class="form-grid">
+                    <input type="hidden" id="edit-id">
+                    <input type="text" id="p-title" placeholder="Product Title">
+                    <input type="text" id="p-link" placeholder="Affiliate Link (Optional)">
+                    <label class="file-btn"><input type="file" id="p-image" accept="image/*">SELECT IMAGE</label>
+                    <textarea id="p-desc" placeholder="Product Description"></textarea>
+                </div>
+                <button id="submit-btn" onclick="addProduct()" class="action-btn red-glow">PUBLISH THE PRODUCT</button>
+                <div class="inventory-section">
+                    <h3 class="syncopate" style="font-size:10px; margin: 25px 0 10px;">MANAGE PUBLISHED PRODUCT</h3>
+                    <div id="manage-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
